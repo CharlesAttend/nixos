@@ -1,14 +1,24 @@
-{config, pkgs, ...}:
-
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
+let
+  unstable = import inputs.nixpkgs-unstable {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfree = true;
+  };
+in
 {
   environment.systemPackages = with pkgs; [
-    displaylink
+    unstable.displaylink
   ];
   boot.extraModulePackages = [ config.boot.kernelPackages.evdi ];
-  boot.initrd.kernelModules = ["evdi"];
+  boot.initrd.kernelModules = [ "evdi" ];
 
   services.xserver.videoDrivers = [ "displaylink" ];
-  # For gnome 
+  # For gnome
   systemd.services.dlm.wantedBy = [ "multi-user.target" ];
   # For KDE
   systemd.services.displaylink-server = {
