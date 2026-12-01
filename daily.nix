@@ -28,7 +28,7 @@ in
     # (pkgs.callPackage ./packages/notion-electron.nix { })
     unstable.notion-electron
 
-    vesktop
+    unstable.vesktop
     signal-desktop
     teams-for-linux
     unstable.beeper
