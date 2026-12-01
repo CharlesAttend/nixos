@@ -11,5 +11,10 @@
       notify_on_cmd_finish invisible 10.0
       remember_window_size no 
     ''; # remember_window_size https://github.com/kovidgoyal/kitty/issues/10442
+    autoThemeFiles = {
+      dark = "Catppuccin-Mocha"; # Theme for dark mode
+      light = "Catppuccin-Latte"; # Theme for light mode
+      noPreference = "OneDark";
+    };
   };
 }
