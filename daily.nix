@@ -25,7 +25,6 @@ in
     xournalpp
     # anytype
     sunsama
-    # (pkgs.callPackage ./packages/notion-electron.nix { })
     unstable.notion-electron
 
     unstable.vesktop
