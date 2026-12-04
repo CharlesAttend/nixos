@@ -21,6 +21,7 @@
     ./modules/dyndns.nix
     ./modules/n8n.nix
     ./modules/minecraft.nix
+    ./modules/webdav.nix
   ];
   networking.hostName = "homeserver";
   # This value determines the NixOS release from which the default
