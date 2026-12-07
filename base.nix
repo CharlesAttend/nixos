@@ -63,6 +63,7 @@
       harlequina = "harlequin  --theme monokai -a trino --host trino.2ia.d.sas.ina --port 443 --user cvin --require_auth password --password $(secret-tool liookup ldap password)";
       btui = "bluetui";
       nv = "nvim .";
+      lg = "lazygit";
       vpnc = "secret-tool lookup ldap password | sudo openconnect --protocol=gp connexion.ina.fr --csd-wrapper /usr/lib/openconnect/hipreport.sh -u cvin --passwd-on-stdin";
       fullpush = "git add * && git commit -m 'fullpush' && git push";
       stfu = "shutdown now";
