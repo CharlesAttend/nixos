@@ -13,7 +13,6 @@
 
     awscli2
 
-    (pkgs.callPackage ../packages/claude.nix { })
     bun
     nodejs_24
   ];
