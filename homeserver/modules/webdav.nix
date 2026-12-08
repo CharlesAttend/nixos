@@ -17,14 +17,14 @@
     settings = {
       address = "127.0.0.1";
       port = 8080;
-      directory = "/data/webdav";
+      directory = "/mnt/data/webdav";
       debug = true;
       users = [
         {
           username = "{env}WEBDAV_PHONE_USERNAME";
           password = "{env}WEBDAV_PHONE_PASSWORD";
           permissions = "CRUD";
-          directory = "/data/webdav/phone_backups";
+          directory = "/mnt/data/webdav/phone_backups";
         }
       ];
     };
