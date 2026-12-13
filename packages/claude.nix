@@ -18,7 +18,6 @@
   gjs,
   glib,
   gtk3,
-  kdePackages,
   krb5,
   libcap_ng,
   libdbusmenu,
@@ -52,8 +51,6 @@
   virtiofsd,
   vulkan-loader,
   xdg-utils,
-  # Needed to import Chrome data on KDE, pulls in Qt
-  withKwallet ? false,
   # Deprecated, local Cowork tasks started before October 2026 run in a QEMU/KVM VM
   withLocalCowork ? false,
   # Libraries made available to the prebuilt PyPI packages of Python extensions
@@ -65,11 +62,11 @@ let
   sources = {
     x86_64-linux = {
       arch = "amd64";
-      hash = "sha256-fjgWAdhlcBSWQ9Uum4nCZXWrEvp4iqQf/dTMpbBjjPg=";
+      hash = "sha256-4oakiXFUuHA/8/+Cy6CaQM+eyKgJcGSwahXOqfTiSVk=";
     };
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-I5wg0hhFbKzGVtSDgv1ZEWMlrGeapOR2N3rxRWrIVxU=";
+      hash = "sha256-3jSz6N10KBPTU7+Ef/bu4VDkeffwjBL49pkXyQnFUhs=";
     };
   };
 
@@ -88,9 +85,6 @@ let
     "/usr/bin/secret-tool" = lib.getExe' libsecret "secret-tool";
     "/usr/bin/ssh" = lib.getExe' openssh "ssh";
   }
-  // lib.optionalAttrs withKwallet {
-    "/usr/bin/kwallet-query" = lib.getExe' kdePackages.kwallet "kwallet-query";
-  }
   // lib.optionalAttrs withLocalCowork {
     "/usr/bin/qemu-system-x86_64" = qemu;
     "/usr/bin/qemu-system-aarch64" = qemu;
@@ -104,7 +98,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "claude-desktop";
-  version = "6.28899.6";
+  version = "18.19841.1";
 
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${finalAttrs.version}_${source.arch}.deb";
@@ -233,11 +227,6 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace $out/share/dbus-1/services/com.anthropic.Claude.SearchProvider.service \
       --replace-fail /usr/bin/gjs ${lib.getExe gjs} \
       --replace-fail /usr/lib/claude-desktop $out/lib/claude-desktop
-    substituteInPlace $resources/gnome-search-provider/searchProvider.js \
-      --replace-fail 'EXECUTABLE = "claude-desktop"' "EXECUTABLE = \"$out/bin/claude-desktop\""
-
-    substituteInPlace $out/share/applications/com.anthropic.Claude.desktop \
-      --replace-fail "Exec=claude-desktop" "Exec=$out/bin/claude-desktop"
 
     runHook postInstall
   '';

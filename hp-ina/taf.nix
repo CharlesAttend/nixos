@@ -15,5 +15,7 @@
 
     bun
     nodejs_24
+
+    figma-linux
   ];
 }
