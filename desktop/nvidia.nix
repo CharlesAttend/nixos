@@ -7,13 +7,6 @@
 }:
 
 {
-  boot.kernelModules = [
-    "nvidia"
-    "nvidia_modeset"
-    "nvidia_uvm"
-    "nvidia_drm"
-    "i2c-nvidia_gpu"
-  ];
   # Enable OpenGL
   hardware.graphics = {
     extraPackages = with pkgs; [
@@ -27,11 +20,8 @@
   hardware.nvidia = {
     # Modesetting is required.
     modesetting.enable = true;
-    open = false;
+    open = true;
     nvidiaSettings = true;
-    # Optionally, you may need to select the appropriate driver version for your specific GPU.
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
-
     powerManagement.enable = true;
   };
 }
