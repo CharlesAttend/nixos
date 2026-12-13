@@ -26,7 +26,7 @@ in
     # anytype
     sunsama
     unstable.notion-electron
-    (pkgs.callPackage ../packages/claude.nix { })
+    (pkgs.callPackage ./packages/claude.nix { })
 
     unstable.vesktop
     signal-desktop
