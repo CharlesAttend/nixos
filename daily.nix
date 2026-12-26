@@ -47,7 +47,9 @@ in
     nixfmt
     lazycommit
   ];
-
+  services.tailscale = {
+    enable = true;
+  };
   nixpkgs.overlays = [
     (final: prev: {
       pavucontrol = prev.pavucontrol.overrideAttrs (oldAttrs: {
