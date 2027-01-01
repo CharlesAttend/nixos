@@ -62,11 +62,11 @@ let
   sources = {
     x86_64-linux = {
       arch = "amd64";
-      hash = "sha256-4oakiXFUuHA/8/+Cy6CaQM+eyKgJcGSwahXOqfTiSVk=";
+      hash = "sha256-DJz/qqGj0PjlK5UDUe65M48RCmfr8qLf7bAXrtBaK2E=";
     };
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-3jSz6N10KBPTU7+Ef/bu4VDkeffwjBL49pkXyQnFUhs=";
+      hash = "sha256-dCVT/kyLJ0CKVKsC5eA2boo+E1GIlmOW2p5Iz5j0Jz4=";
     };
   };
 
@@ -98,7 +98,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "claude-desktop";
-  version = "18.19841.1";
+  version = "20.10192.1";
 
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${finalAttrs.version}_${source.arch}.deb";
@@ -192,9 +192,7 @@ stdenv.mkDerivation (finalAttrs: {
     replaceInApp 'this.localBinaryPath=null,' 'this.localBinaryPath="${lib.getExe claude-code}",'
 
     # Use the uv wrapper below instead of one found in PATH or downloaded
-    replaceInApp \
-      '[UV Discovery] Searching for system UV installation...");' \
-      "[UV Discovery] Searching for system UV installation...\");return\"$out/libexec/claude-desktop/uv\";"
+    replaceInApp '"uv.exe":"uv",[],' "\"uv.exe\":\"$out/libexec/claude-desktop/uv\",[],"
   '';
 
   installPhase = ''
